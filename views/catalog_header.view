@@ -1,0 +1,34 @@
+// Section title and search notice; navigation lives in catalog_rail.view.
+#import "common.view"
+
+widget(container_y, {
+  align: top;
+  widget(container_z, {
+    height: CATALOG_HEADER_HEIGHT();
+    zoffset: 10;
+    widget(quad, { color: CATALOG_COLOR(); });
+    widget(container_y, {
+      align: top;
+      padding: [0.7em, 0];
+      widget(label, {
+        height: CATALOG_TITLE_HEIGHT();
+        caption: $self.model.metadata.title;
+        align: left;
+        maxlines: 1;
+        ellipsize: true;
+        color: 1;
+        shadow: 1;
+      });
+      widget(label, {
+        height: CATALOG_NOTICE_HEIGHT();
+        hidden: !$self.model.metadata.notice;
+        caption: $self.model.metadata.notice;
+        align: left;
+        maxlines: 1;
+        ellipsize: true;
+        sizeScale: 0.68;
+        color: 0.72;
+      });
+    });
+  });
+});

@@ -1,0 +1,23 @@
+// Based on AniLibria's shared view patterns; limited to supported helpers.
+#define RichTextItem() {
+  shadow: true;
+  outline: true;
+}
+
+#define LIST_Y_SLIDER(ID, FOCUSABLE) {
+  widget(slider_y, {
+    bind(ID);
+    width: 24;
+    focusable: 0.2 * canScroll();
+    navFocusable: FOCUSABLE;
+    alpha: iir(canScroll(), 16);
+    widget(quad, {
+      alpha: 0.65 + isHovered();
+    });
+  });
+}
+
+#define CATALOG_COLOR() { ([0.07, 0.09, 0.13]) }
+#define CATALOG_TITLE_HEIGHT() { (3em) }
+#define CATALOG_NOTICE_HEIGHT() { (select($self.model.metadata.notice, 1em, 0)) }
+#define CATALOG_HEADER_HEIGHT() { (CATALOG_TITLE_HEIGHT() + CATALOG_NOTICE_HEIGHT()) }

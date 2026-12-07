@@ -1,0 +1,132 @@
+// AniLibria-derived release layout adapted to the Krasview model contract.
+#import "release_components.view"
+
+widget(layer, {
+  widget(container_z, {
+    hidden: $self.model.loading || $self.model.error;
+    widget(quad, { color: [0.035, 0.045, 0.085]; });
+    widget(container_y, {
+      padding: [0.9em, 1.2em];
+      spacing: 0.65em;
+      widget(container_x, {
+        height: 3.1em;
+        spacing: 0.8em;
+        widget(container_y, {
+          filterConstraintX: true;
+          widget(label, {
+            caption: $self.model.metadata.title;
+            sizeScale: 2.0;
+            maxlines: 1;
+          });
+          widget(label, {
+            caption: $self.model.metadata.subtitle;
+            hidden: !$self.model.metadata.subtitle;
+            sizeScale: 0.82;
+            color: 0.65;
+          });
+        });
+        widget(dummy, { });
+        RELEASE_STATUS_BADGE();
+      });
+      widget(container_x, {
+        height: $ui.height * 0.78;
+        spacing: 1.35em;
+        widget(container_y, {
+          weight: 0.9;
+          filterConstraintX: true;
+          spacing: 0.42em;
+          RELEASE_POSTER_CARD();
+          widget(label, { caption: $self.model.metadata.year; sizeScale: 0.95; color: 0.85; });
+          widget(label, {
+            caption: $self.model.metadata.genres;
+            sizeScale: 0.8;
+            color: 0.68;
+            maxlines: 2;
+          });
+          widget(label, {
+            caption: $self.model.metadata.description;
+            sizeScale: 0.8;
+            color: 0.78;
+            maxlines: 8;
+          });
+          RELEASE_OVERVIEW_BUTTON();
+        });
+        widget(container_y, {
+          weight: 2.1;
+          filterConstraintX: true;
+          spacing: 0.45em;
+          widget(container_x, {
+            hidden: !$self.model.metadata.sections.seasons.available;
+            height: 2.4em;
+            spacing: 0.45em;
+            RELEASE_TAB_BUTTON($self.model.metadata.sections.episodes, "СЕРИИ");
+            RELEASE_TAB_BUTTON($self.model.metadata.sections.seasons, "СЕЗОНЫ");
+            widget(dummy, { });
+          });
+          widget(container_z, {
+            weight: 1;
+            widget(container_y, {
+              id: $self.model.metadata.sections.episodes.panelId;
+              hidden: $self.model.metadata.activeTab != $self.model.metadata.sections.episodes.id;
+              spacing: 0.3em;
+              widget(container_x, {
+                height: 1.7em;
+                widget(dummy, { });
+                widget(label, {
+                  caption: $self.model.metadata.sections.episodes.count;
+                  sizeScale: 0.76;
+                  color: 0.58;
+                });
+              });
+              widget(container_z, {
+                hidden: $self.model.metadata.sections.episodes.count > 0;
+                widget(label, {
+                  caption: "Серии пока не опубликованы";
+                  align: center;
+                  sizeScale: 1.0;
+                  color: 0.62;
+                });
+              });
+              widget(container_x, {
+                hidden: !($self.model.metadata.sections.episodes.count > 0);
+                widget(list_y, {
+                  .id = "release-episodes";
+                  spacing: 0.28em;
+                  chaseFocus: true;
+                  cloner($self.model.nodes, container_z, { RELEASE_EPISODE_ROW(); });
+                });
+                LIST_Y_SLIDER("release-episodes", true);
+              });
+            });
+            widget(container_y, {
+              id: $self.model.metadata.sections.seasons.panelId;
+              hidden: $self.model.metadata.activeTab != $self.model.metadata.sections.seasons.id;
+              spacing: 0.3em;
+              widget(container_x, {
+                height: 1.7em;
+                widget(dummy, { });
+                widget(label, {
+                  caption: $self.model.metadata.sections.seasons.count;
+                  sizeScale: 0.76;
+                  color: 0.58;
+                });
+              });
+              widget(container_x, {
+                hidden: !($self.model.metadata.sections.seasons.count > 0);
+                widget(list_y, {
+                  .id = "release-seasons";
+                  spacing: 0.28em;
+                  chaseFocus: true;
+                  cloner($self.model.seasons, container_z, { RELEASE_SEASON_ROW(); });
+                });
+                LIST_Y_SLIDER("release-seasons", true);
+              });
+            });
+          });
+        });
+      });
+    });
+  });
+  RELEASE_LOADING_AND_ERROR();
+  RELEASE_OVERVIEW_OVERLAY();
+});

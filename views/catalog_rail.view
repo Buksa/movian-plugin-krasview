@@ -1,0 +1,72 @@
+// Included by grid_video_switcher.view so the rail and grid share focus state.
+widget(container_z, {
+  width: 2.5em + 7.5em * $view.railProgress;
+  widget(quad, { color: CATALOG_COLOR(); });
+  widget(container_y, {
+    align: top;
+    widget(container_z, {
+      height: CATALOG_TITLE_HEIGHT();
+      clickable: true;
+      onEvent(activate, { OPEN_CATALOG_RAIL(); }, !$view.railOpen);
+      onEvent(activate, { CLOSE_CATALOG_RAIL(); }, $view.railOpen);
+      widget(container_x, {
+        widget(container_z, {
+          width: 2.5em;
+          widget(icon, {
+            source: "skin://icons/ic_menu_48px.svg";
+            size: 1.3em;
+            color: 0.95;
+            align: center;
+          });
+        });
+        widget(label, {
+          caption: "Krasview";
+          alpha: $view.railText;
+          align: left;
+          bold: true;
+          color: 1;
+          filterConstraintX: true;
+        });
+      });
+    });
+    // Keep the active row reachable by focus() from outside the rail.
+    widget(container_y, {
+      cloner($self.model.navigation, container_z, {
+        id: select($self.active, "catalog-current-section", "catalog-nav-" + $self.key);
+        height: 2.15em;
+        focusable: select($self.active, 0.9, 0.8);
+        onEvent(activate, deliverEvent($parent.eventSink, "KrasviewSearch"), $self.key == "search");
+        onEvent(activate, navOpen($self.url), $self.key != "search");
+        onEvent(right, { CLOSE_CATALOG_RAIL(); });
+        widget(quad, {
+          color: select(isNavFocused() || isHovered(), [0.22, 0.36, 0.51], [0.12, 0.22, 0.32]);
+          alpha: select(isNavFocused() || isHovered() || $self.active, 1, 0);
+        });
+        widget(container_x, {
+          widget(container_z, {
+            width: 2.5em;
+            widget(icon, {
+              source: "skin://icons/" + translate($self.key, "ic_apps_48px.svg",
+                  "movie", "ic_local_movies_48px.svg", "series", "ic_tv_48px.svg",
+                  "anime", "ic_movie_48px.svg", "mult", "ic_play_arrow_48px.svg",
+                  "search", "ic_search_48px.svg", "account", "ic_person_48px.svg",
+                  "exit", "ic_exit_to_app_48px.svg");
+              size: 1.2em;
+              color: 0.96;
+            });
+          });
+          widget(label, {
+            caption: $self.title;
+            alpha: $view.railText;
+            align: left;
+            color: 0.95;
+            sizeScale: 0.85;
+            bold: $self.active;
+            ellipsize: true;
+            filterConstraintX: true;
+          });
+        });
+      });
+    });
+  });
+});

@@ -1,0 +1,38 @@
+// Production wrapper adapted from AniLibria's release_view_switcher.view.
+#import "skin://theme.view"
+
+onEvent(menu, { toggle($clone.showSidebar); });
+$view.overlay = select($clone.showSidebar, "sidebar", void);
+style(sidebarBackdrop, { color: 0; alpha: 0.3; });
+
+widget(container_z, {
+  widget(layer, {
+    style: "PageContainer";
+    widget(clip, {
+      rightPx: select($clone.showSidebar, 22em, 0);
+      blurOutside: 1;
+      alphaOutside: 0.05;
+      widget(container_x, {
+        #import "skin://menu/navbar.view"
+        widget(loader, {
+          id: "main";
+          filterConstraintX: true;
+          noInitialTransform: true;
+          time: 0.1;
+          alpha: iir(translate($view.overlay, 1, "sidebar", 0.3), 4);
+          onEvent(right, { $clone.showSidebar = true; }, !$clone.showSidebar);
+          onEvent(left, {
+            $view.showNavbar = true;
+            focus("navbardot");
+          }, !$clone.showSidebar);
+          source: "release_landscape.view";
+        });
+      });
+    });
+    widget(loader, {
+      hidden: !$clone.showSidebar;
+      filterConstraintX: true;
+      source: "skin://menu/sidebar.view";
+    });
+  });
+});

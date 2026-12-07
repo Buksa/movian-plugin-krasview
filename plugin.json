@@ -1,0 +1,15 @@
+{
+  "type": "ecmascript",
+  "apiversion": 2,
+  "id": "krasview",
+  "file": "krasview.js",
+  "showtimeVersion": "5.0",
+  "version": "1.2.0",
+  "author": "Buksa",
+  "title": "Krasview",
+  "icon": "logo.png",
+  "category": "video",
+  "synopsis": "Каталог, поиск и видео Krasview / Atoto",
+  "description": "Фильмы, сериалы, аниме и мультфильмы Krasview / Atoto. Гостевой режим и вход в аккаунт с сохранением сессии. Пароль не сохраняется на диск; права доступа определяются сервером.",
+  "homepage": "https://atoto.ru/"
+}

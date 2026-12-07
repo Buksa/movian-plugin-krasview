@@ -1,0 +1,97 @@
+// Keep native playback controls; send format selection to lib/playback.js.
+#define CLOSE_FORMAT() {
+  $self.model.metadata.formatOpen = false;
+  focus("videowidget");
+}
+
+widget(container_z, {
+  $view.formatCount = count($self.model.nodes);
+  $view.formatButtonVisible = ($clone.showPlaydeck || $self.media.error) &&
+                              !$clone.osdpage && !$self.model.metadata.formatOpen;
+  onEvent(right, { focus("krasview-format-button"); }, $view.formatButtonVisible);
+  onEvent(menu, { $self.model.metadata.formatOpen = false; },
+          $self.model.metadata.formatOpen, false, true);
+  onEvent(back, { CLOSE_FORMAT(); }, $self.model.metadata.formatOpen, true, true);
+  onEvent(cancel, { CLOSE_FORMAT(); }, $self.model.metadata.formatOpen, true, true);
+  onEvent(left, { CLOSE_FORMAT(); }, $self.model.metadata.formatOpen, true, true);
+  onEvent(up, {
+    $view.formatCursor = ($view.formatCursor + $view.formatCount - 1) % $view.formatCount;
+    focus(fmt("krasview-format-%d", $view.formatCursor));
+  }, $self.model.metadata.formatOpen, true, true);
+  onEvent(down, {
+    $view.formatCursor = ($view.formatCursor + 1) % $view.formatCount;
+    focus(fmt("krasview-format-%d", $view.formatCursor));
+  }, $self.model.metadata.formatOpen, true, true);
+  onEvent(activate, deliverEvent($self.eventSink, fmt("KrasviewFormat%d", $view.formatCursor)),
+          $self.model.metadata.formatOpen, true, true);
+
+  #include "skin://pages/video.view"
+
+  widget(container_y, {
+    align: bottom;
+    hidden: !$view.formatButtonVisible;
+    padding: [0, 0, 0, select($self.media.canSeek, 2em + $ui.universeBottomHeight, 0)];
+    widget(container_x, {
+      align: right;
+      padding: [0.8em, 0];
+      widget(container_z, {
+        id: "krasview-format-button";
+        height: 2.2em;
+        focusable: true;
+        onEvent(left, { focus("menu-btn"); });
+        onEvent(activate, {
+          $self.model.metadata.formatOpen = true;
+          $view.formatCursor = $self.model.metadata.formatIndex;
+          focus(fmt("krasview-format-%d", $view.formatCursor));
+        });
+        widget(quad, {
+          color: select(isNavFocused() || isHovered(), [0.24, 0.37, 0.52], [0.14, 0.19, 0.25]);
+          alpha: 0.9;
+        });
+        widget(label, {
+          caption: "Формат: " + $self.model.metadata.format;
+          padding: [0.6em, 0.2em];
+          color: 1;
+        });
+      });
+    });
+  });
+
+  widget(container_z, {
+    hidden: !$self.model.metadata.formatOpen;
+    widget(quad, { color: 0; alpha: 0.45; });
+    widget(container_x, {
+      align: right;
+      widget(container_z, {
+        width: 13em;
+        widget(quad, { color: [0.09, 0.12, 0.16]; });
+        widget(container_y, {
+          padding: 0.65em;
+          align: top;
+          widget(label, { caption: "Формат видео"; height: 2.1em; bold: true; color: 1; });
+          widget(list_y, {
+            chaseFocus: true;
+            cloner($self.model.nodes, container_z, {
+              id: fmt("krasview-format-%d", $self.metadata.index);
+              height: 1.8em;
+              focusable: 1;
+              $clone.selected = $self.metadata.index == $parent.model.metadata.formatIndex;
+              onEvent(click, deliverEvent($self.eventSink, "Activate"));
+              widget(quad, {
+                color: [0.24, 0.37, 0.52];
+                alpha: select($self.metadata.index == $view.formatCursor || isHovered(), 1,
+                              select($clone.selected, 0.48, 0));
+              });
+              widget(label, {
+                caption: select($clone.selected, "●  ", "     ") + $self.metadata.title;
+                padding: [0.45em, 0];
+                align: left;
+                color: 1;
+              });
+            });
+          });
+        });
+      });
+    });
+  });
+});

@@ -1,0 +1,73 @@
+// Adapted from AniLibria's cinematic grid with bounded poster and caption stages.
+#import "skin://theme.view"
+#import "common.view"
+
+widget(container_z, {
+  widget(array, {
+    id: "scrollable";
+    margin: [0.6em, 0, 0.6em, 0];
+    childTilesX: select($ui.aspect > 1.2, 4, 2);
+    childTilesY: 2;
+    Xspacing: 0.6em;
+    Yspacing: 0.65em;
+    chaseFocus: true;
+    clipOffsetTop: CATALOG_HEADER_HEIGHT();
+    scrollThresholdTop: CATALOG_HEADER_HEIGHT();
+    scrollThresholdBottom: $ui.universeBottomHeight;
+    clipOffsetBottom: $ui.universeBottomHeight;
+    clipAlpha: 0.2;
+    clipBlur: 1;
+    cloner($self.model.nodes, displacement, {
+      focusable: 1;
+      padding: [0.25em, 0.15em, 0.25em, 0.15em];
+      scaling: [0.94 + iir(isNavFocused() + isHovered(), 3) * 0.06,
+                0.94 + iir(isNavFocused() + isHovered(), 3) * 0.06, 1.0];
+      onEvent(activate, navOpen($self.url));
+      onEvent(itemMenu, eventWithProp(videoInfo, $self));
+      widget(container_y, {
+        filterConstraintX: true;
+        spacing: 0.2em;
+        widget(container_z, {
+          height: 12.5em;
+          widget(quad, {
+            color: [0.55, 0.12, 0.1];
+            alpha: iir(isNavFocused(), 4) * 0.8;
+          });
+          widget(image, {
+            margin: 0.16em;
+            source: $self.metadata.icon ?? "skin://graphics/logo.svg";
+            aspectConstraint: true;
+            color: 0.72 + iir(isNavFocused() + isHovered(), 4) * 0.28;
+          });
+          widget(container_z, {
+            hidden: !isNavFocused();
+            widget(image, {
+              align: center;
+              source: "skin://icons/ic_play_circle_outline_48px.svg";
+              height: 3.2em;
+              shadow: 3;
+            });
+          });
+        });
+        widget(label, {
+          caption: $self.metadata.title;
+          maxlines: 2;
+          ellipsize: true;
+          align: center;
+          sizeScale: 0.9;
+          shadow: 1;
+        });
+        widget(label, {
+          caption: join(" · ", $self.metadata.year, $self.metadata.genre);
+          maxlines: 1;
+          ellipsize: true;
+          align: center;
+          sizeScale: 0.65;
+          color: [0.6, 0.78, 0.65];
+        });
+      });
+    });
+  });
+  ScrollBar("scrollable", CATALOG_HEADER_HEIGHT(), $ui.universeBottomHeight);
+  widget(loader, { source: "catalog_header.view"; });
+});
