@@ -17,7 +17,7 @@ JavaScript-плагин с интерфейсом на основе `movian-plug
 
 ## Установка и запуск
 
-Откройте `movian-plugin-krasview-1.2.0.zip` в Movian и установите/обновите **Krasview**.
+В Movian откройте **Settings → Plugins**, добавьте репозиторий `https://raw.githubusercontent.com/Buksa/movian-plugin-krasview/main/repo.json` и установите **Krasview**. ZIP каждой версии лежит в [GitHub Releases](https://github.com/Buksa/movian-plugin-krasview/releases).
 
 Запуск исходников через установленный SDK:
 

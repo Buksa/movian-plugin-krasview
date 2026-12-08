@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "title": "Krasview",
+  "plugins": [
+    {
+      "id": "krasview",
+      "version": "1.3.0",
+      "type": "ecmascript",
+      "apiversion": 2,
+      "title": "Krasview",
+      "category": "video",
+      "synopsis": "Каталог, поиск и видео Krasview / Atoto",
+      "description": "Фильмы, сериалы, аниме и мультфильмы Krasview / Atoto. Гостевой режим и вход в аккаунт с сохранением сессии. Пароль не сохраняется на диск; права доступа определяются сервером.",
+      "author": "Buksa",
+      "homepage": "https://atoto.ru/",
+      "icon": "logo.png",
+      "showtimeVersion": "5.0",
+      "downloadURL": "https://github.com/Buksa/movian-plugin-krasview/releases/download/v1.3.0/movian-plugin-krasview-1.3.0.zip"
+    }
+  ]
+}
