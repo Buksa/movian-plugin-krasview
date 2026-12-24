@@ -41,7 +41,7 @@ Contributions, improvements, and feedback are welcome.
 
 ## Установка и запуск
 
-В Movian откройте **Settings → Plugins**, добавьте репозиторий `https://raw.githubusercontent.com/Buksa/movian-plugin-krasview/main/repo.json` и установите **Krasview**. ZIP каждой версии лежит в [GitHub Releases](https://github.com/Buksa/movian-plugin-krasview/releases).
+В Movian откройте **Settings → Plugins**, добавьте репозиторий `https://raw.githubusercontent.com/Buksa/movian-plugin-krasview/main/repo.json` и установите **Krasview**. ZIP каждой версии лежит в [GitHub Releases](https://github.com/Buksa/movian-plugin-krasview/releases). При переходе с 1.3.0 и старше на 1.3.1 один раз удалите старую копию плагина и войдите в аккаунт заново; дальше обновления ставятся на место старой версии.
 
 Запуск исходников через установленный SDK:
 

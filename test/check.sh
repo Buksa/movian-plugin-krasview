@@ -11,6 +11,8 @@ if [ ! -x "$analyze" ]; then
 fi
 
 node --test tests/*.test.js
+# tools/ stays in the private repo.
+[ ! -f tools/release.test.sh ] || sh tools/release.test.sh
 for js in krasview.js lib/*.js; do
     "$analyze" --js "$js" >/dev/null
 done
